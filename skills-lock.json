@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "playwright-interactive": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "a45c76fddc77f2153cce237542fe29da65eb5b9348ec871c59306f34196e7838",
+      "ref": "main",
+      "skillPath": "skills/.curated/playwright-interactive/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
