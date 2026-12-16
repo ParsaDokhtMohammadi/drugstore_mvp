@@ -15,7 +15,7 @@ import {
   Order,
 } from "./Shopping";
 import { Empty } from "./ui";
-import { products } from "./data";
+import { getSeo } from "./seo";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -82,31 +82,36 @@ const router = createBrowserRouter([
     ],
   },
 ]);
-const titles: Record<string, string> = {
-  "": "خانه",
-  products: "محصولات",
-  account: "حساب من",
-  login: "ورود",
-  checkout: "تکمیل سفارش",
-  cart: "سبد خرید",
-  favorites: "علاقه‌مندی‌ها",
-  about: "درباره ما",
-  contact: "تماس با ما",
-  "order-success": "ثبت سفارش",
-};
-function title() {
-  const [, path, slug] = router.state.location.pathname.split("/");
-  document.title =
-    (path === "products" && slug
-      ? products.find((p) => p.slug === slug)?.name || "محصول پیدا نشد"
-      : slug === "transactions"
-        ? "تراکنش‌ها"
-        : slug === "orders"
-          ? "سفارش‌ها"
-          : titles[path] || "صفحه پیدا نشد") + " | داروخانه نارون";
+function updateSeo() {
+  const origin = new URL(
+    import.meta.env.VITE_SITE_URL || window.location.origin,
+  ).origin;
+  const { title, tags, canonical } = getSeo(
+    router.state.location.pathname,
+    origin,
+  );
+  document.title = title;
+  document.head.querySelectorAll("[data-seo]").forEach((tag) => tag.remove());
+  for (const { name, property, content } of tags) {
+    const tag = document.createElement("meta");
+    tag.dataset.seo = "";
+    if (name) tag.name = name;
+    if (property) tag.setAttribute("property", property);
+    tag.content = content;
+    document.head.append(tag);
+  }
+  if (canonical) {
+    const link = document.createElement("link");
+    link.dataset.seo = "";
+    link.rel = "canonical";
+    link.href = canonical;
+    document.head.append(link);
+  }
 }
-title();
-router.subscribe(title);
+updateSeo();
+router.subscribe((state) => {
+  if (state.navigation.state === "idle") updateSeo();
+});
 createRoot(document.getElementById("root")!).render(
   <RouterProvider router={router} />,
 );
