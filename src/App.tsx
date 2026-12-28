@@ -265,7 +265,7 @@ export default function App() {
 
             <a
               className="md:mr-auto"
-              href="https://parsaweb.vercel.app"
+              href="https://www.parsadm.ir"
             >
               <bdi lang="en">Developed by Parsa Dokht Mohammadi</bdi>
             </a>
